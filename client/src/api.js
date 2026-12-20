@@ -1,9 +1,12 @@
+export const BASE = import.meta.env.VITE_API_URL || '';
+export const assetUrl = (u) => (u && u.startsWith('/') ? BASE + u : u);
+
 export async function api(path, opts = {}) {
   const token = localStorage.getItem('token');
   const isForm = opts.body instanceof FormData;
   const headers = { ...(token ? { Authorization: 'Bearer ' + token } : {}) };
   if (opts.body && !isForm) headers['Content-Type'] = 'application/json';
-  const res = await fetch('/api' + path, {
+  const res = await fetch(BASE + '/api' + path, {
     ...opts,
     headers,
     body: opts.body ? (isForm ? opts.body : JSON.stringify(opts.body)) : undefined

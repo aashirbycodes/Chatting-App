@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { api } from '../api';
+import { api, assetUrl } from '../api';
 import { btn, btnPrimary, input } from '../ui';
 import Avatar from './Avatar';
 import UserSearch from './UserSearch';
 import { chatTitle, other, timeOf } from '../utils';
 
 function Bubble({ m, mine, showName }) {
+  const url = assetUrl(m.fileUrl);
   return (
     <div
       className={
@@ -15,13 +16,13 @@ function Bubble({ m, mine, showName }) {
     >
       {showName && !mine && <div className="mb-0.5 text-xs font-semibold text-sky-400">{m.sender?.name}</div>}
       {m.type === 'text' && <span>{m.text}</span>}
-      {m.type === 'voice' && <audio className="h-10 max-w-60" controls preload="metadata" src={m.fileUrl} />}
+      {m.type === 'voice' && <audio className="h-10 max-w-60" controls preload="metadata" src={url} />}
       {m.type === 'image' && (
-        <a href={m.fileUrl} target="_blank" rel="noreferrer">
-          <img className="block w-full max-w-[260px] rounded-lg" src={m.fileUrl} alt={m.fileName} />
+        <a href={url} target="_blank" rel="noreferrer">
+          <img className="block w-full max-w-[260px] rounded-lg" src={url} alt={m.fileName} />
         </a>
       )}
-      {m.type === 'file' && <a className="text-sky-400" href={m.fileUrl} target="_blank" rel="noreferrer">📎 {m.fileName || 'File'}</a>}
+      {m.type === 'file' && <a className="text-sky-400" href={url} target="_blank" rel="noreferrer">📎 {m.fileName || 'File'}</a>}
       <small className="mt-0.5 block text-right text-xs text-muted">{timeOf(m.createdAt)}</small>
     </div>
   );

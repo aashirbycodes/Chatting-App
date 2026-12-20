@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
-import { api } from '../api';
+import { api, BASE } from '../api';
 import { chatTitle } from '../utils';
 import Sidebar from './Sidebar';
 import ChatWindow from './ChatWindow';
@@ -32,7 +32,7 @@ export default function Chat({ user, onLogout }) {
 
   useEffect(() => {
     api('/chats').then(setChats);
-    const s = io({ auth: { token: localStorage.getItem('token') } });
+    const s = io(BASE || undefined, { auth: { token: localStorage.getItem('token') } });
     setSocket(s);
 
     s.on('presence:list', (ids) => setOnline(new Set(ids)));
@@ -95,7 +95,10 @@ export default function Chat({ user, onLogout }) {
           onBack={() => setActiveId(null)}
         />
       ) : (
-        <div className="hidden flex-1 place-content-center gap-2 text-center text-muted md:grid"><h2 className="text-2xl font-semibold text-[#e9edef]">💬 ChatApp</h2><p>Left side se chat chuno ya naya shuru karo.</p></div>
+        <div className="hidden flex-1 place-content-center gap-2 text-center text-muted md:grid">
+          <h2 className="text-2xl font-semibold text-[#e9edef]">💬 ChatApp</h2>
+          <p>Left side se chat chuno ya naya shuru karo.</p>
+        </div>
       )}
       {callTarget && socket && (
         <VideoCall socket={socket} chatId={callTarget._id} title={chatTitle(callTarget, user)} onClose={() => setCallChat(null)} />
