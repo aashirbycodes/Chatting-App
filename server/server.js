@@ -72,6 +72,10 @@ app.use(async (_req, res, next) => {
   }
 });
 
+app.get('/', (_req, res) => {
+  res.redirect('/api/health');
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     success: true,
