@@ -32,7 +32,15 @@ export default function Chat({ user, onLogout }) {
 
   useEffect(() => {
     api('/chats').then(setChats);
-    const s = io(BASE || undefined, { auth: { token: localStorage.getItem('token') } });
+    const s = io(BASE || undefined, {
+  transports: ['websocket'],
+  auth: {
+    token: localStorage.getItem('token')
+  },
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1000
+});
     setSocket(s);
 
     s.on('presence:list', (ids) => setOnline(new Set(ids)));
