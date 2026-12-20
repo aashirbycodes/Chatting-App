@@ -28,3 +28,5 @@ const io = new Server(server, {
 });
 
 app.set('io', io);
+
+export default app;
