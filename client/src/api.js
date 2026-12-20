@@ -1,4 +1,10 @@
-export const BASE = import.meta.env.VITE_API_URL || '';
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+if (import.meta.env.PROD && !configuredApiUrl) {
+  throw new Error('VITE_API_URL must be set to the Railway backend URL.');
+}
+
+export const BASE = configuredApiUrl;
 export const assetUrl = (u) => (u && u.startsWith('/') ? BASE + u : u);
 
 export async function api(path, opts = {}) {
