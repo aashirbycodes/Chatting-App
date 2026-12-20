@@ -1,0 +1,14 @@
+export async function api(path, opts = {}) {
+  const token = localStorage.getItem('token');
+  const isForm = opts.body instanceof FormData;
+  const headers = { ...(token ? { Authorization: 'Bearer ' + token } : {}) };
+  if (opts.body && !isForm) headers['Content-Type'] = 'application/json';
+  const res = await fetch('/api' + path, {
+    ...opts,
+    headers,
+    body: opts.body ? (isForm ? opts.body : JSON.stringify(opts.body)) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Kuch ghalat ho gaya');
+  return data;
+}
