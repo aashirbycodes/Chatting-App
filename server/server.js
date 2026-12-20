@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import express from 'express';
 import http from 'http';
 import cors from 'cors';
@@ -16,6 +16,7 @@ import Chat from './models/Chat.js';
 import Message from './models/Message.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, '.env') });
 const CLIENT_URLS = [...new Set([
   ...(process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
@@ -213,6 +214,11 @@ io.on('connection', async (socket) => {
     console.error('Socket connection error:', error.message);
     socket.disconnect(true);
   }
+});
+
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
 });
 
 export default server;
